@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Michel Muñoz | Creative Strategist</title>
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('fonts/Montserrat-Light.ttf') format('truetype'); font-weight: 300; font-display: swap; }
+  @font-face { font-family: 'Montserrat'; src: url('fonts/Montserrat-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Montserrat'; src: url('fonts/Montserrat-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Montserrat'; src: url('fonts/Montserrat-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Montserrat'; src: url('fonts/Montserrat-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'Montserrat'; src: url('fonts/Montserrat-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+  @font-face { font-family: 'Montserrat'; src: url('fonts/Montserrat-Black.ttf') format('truetype'); font-weight: 900; font-display: swap; }
+  @font-face { font-family: 'Montserrat'; src: url('fonts/Montserrat-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+
+  :root{
+    --bg:#FFF8CA;
+    --ink:#2D120D;
+    --muted:rgba(45,18,13,.62);
+    --line:rgba(107,11,12,.18);
+    --accent:#6B0B0C;
+    --soft:#CDE3E8;
+    --card:#FFFCE8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+
+  /* ---------- NAV ---------- */
+  nav.topnav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,248,202,.88);border-bottom:1px solid var(--line)}
+  nav.topnav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  nav .brand{font-weight:800;letter-spacing:-.02em;font-size:16px;display:flex;gap:10px;align-items:center}
+  nav .brand .dot{width:10px;height:10px;background:var(--accent);border-radius:50%}
+  nav .links{display:flex;gap:28px;font-size:13px;font-weight:600}
+  nav .links a{opacity:.55;transition:opacity .2s}
+  nav .links a:hover{opacity:1}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:110px 0 80px}
+  header.hero .bar{font-weight:300;color:var(--line)}
+  header.hero h1 em{white-space:nowrap}
+  header.hero h1{font-weight:800;font-size:clamp(36px,6.5vw,96px);line-height:.94;letter-spacing:-.04em;max-width:1200px}
+  header.hero h1 em{font-style:italic;font-weight:800;color:var(--accent)}
+  header.hero .sub{margin-top:28px;max-width:720px;color:var(--muted);font-size:17px;font-weight:400}
+  .meta-row{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-top:1px solid var(--line);padding-top:24px}
+  .meta-row .cell .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .meta-row .cell .v{font-size:15px;font-weight:600}
+
+  /* ---------- SECTIONS ---------- */
+  section.project{padding:88px 0 56px;border-top:1px solid var(--line)}
+  .proj-head{margin-bottom:40px}
+  .proj-head .giro{margin-top:10px;font-size:15px;font-weight:500;color:var(--muted)}
+  .proj-head .num{font-weight:800;font-size:12px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px}
+  .proj-head .title{font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:.98;letter-spacing:-.03em}
+  .proj-head .title em{font-style:italic;color:var(--accent);font-weight:800}
+  .proj-head .side{color:var(--muted);font-size:14px;line-height:1.65}
+  .chip{display:inline-block;border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;color:var(--ink);margin:4px 4px 0 0;background:var(--soft)}
+
+  /* ---------- GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+  @media (max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease, box-shadow .25s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(45,18,13,.25)}
+  .thumb{position:relative;overflow:hidden;background:var(--soft)}
+  .thumb.sq{aspect-ratio:1/1}
+  .thumb.v{aspect-ratio:9/16}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb-label{position:absolute;top:12px;left:12px;background:rgba(255,248,202,.94);color:#2D120D;padding:5px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;z-index:2}
+  .thumb-label.dark{background:rgba(45,18,13,.85);color:#FFF8CA}
+  .thumb-label.gif{background:#6B0B0C;color:#FFF8CA}
+
+  .breakdown{padding:22px 22px 26px}
+  .breakdown h3{font-weight:800;font-size:17px;letter-spacing:-.01em;margin-bottom:14px;line-height:1.2}
+  .bd-row{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.5}
+  .bd-row:first-of-type{border-top:0}
+  .bd-row .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:2px}
+  .bd-row .v{color:var(--ink);font-weight:500}
+  .bd-row .v b{font-weight:700}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:48px 0;border-top:1px solid var(--line);margin-top:48px}
+  footer .row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px}
+  footer .big{font-weight:800;font-size:clamp(28px,4vw,56px);letter-spacing:-.03em;line-height:1}
+  footer .big em{font-style:italic;color:var(--accent);font-weight:800}
+  footer .small{color:var(--muted);font-size:12px;letter-spacing:.08em}
+  nav .lang{display:flex;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em}
+  nav .lang span,nav .lang a{padding:5px 10px;border-radius:999px;border:1px solid var(--line)}
+  nav .lang .on{background:var(--accent);color:#FFF8CA;border-color:var(--accent)}
+  nav .lang a{opacity:.6}nav .lang a:hover{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Michel Muñoz</div>
+    <div class="links">
+      <a href="#glypure">01 GlyPure</a>
+      <a href="#alcornoque">02 Alcornoque</a>
+      <a href="#dreamlab">03 Dreamlab</a>
+      <a href="#shakewatch">04 ShakeWatch</a>
+    </div>
+    <div class="lang"><span class="on">ES</span><a href="en.html">EN</a></div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>MICHEL MUÑOZ <span class="bar">|</span> <em>CREATIVE STRATEGIST</em></h1>
+  </div>
+</header>
+
+<!-- ====================================================================
+     01 · GLYPURE
+     ==================================================================== -->
+<section class="project" id="glypure">
+  <div class="wrap">
+    <div class="proj-head"><div class="num">01</div><div class="title">GlyPure</div><div class="giro">Suplementos alimenticios</div></div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Feature points</div>
+          <img data-src="assets/glypure_01_una_capsula.png" alt="GlyPure · 1 al día, una cápsula y listo" />
+        </div>
+        <div class="breakdown">
+          <h3>1 al día. Una cápsula y listo.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Simplicidad de rutina</b> · desarma la objeción "otra pastilla más al día" con un stack visible de 4 beneficios (botánico, complejo B, vitaminas D-E-K, extras).</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"1 al día. Una cápsula y listo."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Split color · CTA "Comprar ahora" · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Antes · Después</div>
+          <img data-src="assets/glypure_02_lo_que_cambio.png" alt="GlyPure · Lo que cambió, lo que sumas" />
+        </div>
+        <div class="breakdown">
+          <h3>Lo que cambió. Lo que sumas.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Reconocimiento del contexto</b> · habla a quien está cambiando hábitos (porciones, horarios) y posiciona a GlyPure como lo que suma, no lo que impone.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Lo que cambió · Lo que sumas"</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Split narrativo · Pastel · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb" style="aspect-ratio:1307/2147">
+          <div class="thumb-label">Story vertical</div>
+          <img data-src="assets/glypure_03_cuando_comes_menos.png" alt="GlyPure · Cuando comes menos, tu nutrición sigue importando" />
+        </div>
+        <div class="breakdown">
+          <h3>Cuando comes menos, tu nutrición sigue importando.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Reassurance en déficit</b> · le habla específicamente a quien está en proceso de pérdida/control de peso sin empujar la báscula como KPI. Promesa suave, bullets de valor.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Cuando comes menos, tu nutrición sigue importando."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático vertical · CTA "Conoce GlyPure" · <b>TOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label dark">Listicle educativo</div>
+          <img data-src="assets/glypure_04_cuatro_cosas.png" alt="GlyPure · 4 cosas que también importan" />
+        </div>
+        <div class="breakdown">
+          <h3>4 cosas que también importan.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Framing educativo</b> · entra como consejo (alimentación, hidratación, actividad, descanso) y aterriza en "cuidar tu nutrición es parte del proceso". No empuja venta, construye autoridad.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"4 cosas que también importan durante procesos de pérdida y control de peso."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Gradient grainy · Sin CTA on-image · <b>TOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Positioning</div>
+          <img data-src="assets/glypure_05_cuidar_nutricion.png" alt="GlyPure · Una nueva forma de cuidar tu nutrición" />
+        </div>
+        <div class="breakdown">
+          <h3>Una nueva forma de cuidar tu nutrición.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Promesa de marca</b> · fondo clínico (bata blanca) + producto en la mano. Dice qué es GlyPure en una línea y por qué importa ahora, sin prometer resultados médicos.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Una nueva forma de cuidar tu nutrición."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Fondo clínico + lifestyle · <b>TOFU/MOFU</b></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     02 · ALCORNOQUE
+     ==================================================================== -->
+<section class="project" id="alcornoque">
+  <div class="wrap">
+    <div class="proj-head"><div class="num">02</div><div class="title">Alcornoque</div><div class="giro">Vinos · E-commerce con suscripción</div></div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Testimonial lifestyle</div>
+          <img data-src="assets/alcornoque_01_winerd_eficientes.png" alt="Alcornoque · Winerd · Súper eficientes" />
+        </div>
+        <div class="breakdown">
+          <h3>Súper eficientes.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Prueba social con aspiración</b> · la reseña va con foto de viñedo + consumidor ideal, no con producto en bodega. Vende la experiencia del cliente, no la botella.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Buena selección, el envío súper eficiente y excelente atención al cliente." — Abraham A.</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Testimonial card + foto lifestyle · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Reseñas apiladas</div>
+          <img data-src="assets/alcornoque_02_resenas_aalto.png" alt="Alcornoque · Reseñas Aalto" />
+        </div>
+        <div class="breakdown">
+          <h3>10/10 · Suscripción mensual.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Doble reseña con producto</b> · empuja la suscripción mensual al lado de una botella premium (Aalto Ribera del Duero). Cada estrella aporta un pilar: variedad, entrega, suscripción.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Siempre buenos productos, variedad y llegan a casa sin problema, siempre! 10/10"</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Stack de reseñas + hero product · <b>BOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb v">
+          <div class="thumb-label gif">● GIF · UGC</div>
+          <img data-src="assets/alcornoque_ugc.gif" alt="Alcornoque · UGC vertical" />
+        </div>
+        <div class="breakdown">
+          <h3>UGC · Review a cámara.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>UGC auténtico</b> · persona real contando su experiencia con la marca, en tono casero y sin producción pulida. Rompe el patrón de ad limpio en feed.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">Testimonio abierto a cámara (apertura en los primeros 2 segundos).</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">UGC 9:16 · GIF loop 8s · Reels/Stories · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     03 · DREAMLAB
+     ==================================================================== -->
+<section class="project" id="dreamlab">
+  <div class="wrap">
+    <div class="proj-head"><div class="num">03</div><div class="title">Dreamlab</div><div class="giro">Descanso · Almohadas y cubre colchones</div></div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Us vs Them</div>
+          <img data-src="assets/dreamlab_01_descansar_dilema.png" alt="Dreamlab · Descansar o no descansar" />
+        </div>
+        <div class="breakdown">
+          <h3>Descansar o no descansar. Aquí no hay dilema.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Us vs Them</b> · contrasta la almohada convencional (altura fija, acumula calor) con Snow Cloud (altura ajustable, SnowTech®). Lectura en 2 segundos.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Descansar o no descansar. Aquí no hay dilema."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Split OTROS/Dreamlab · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Feature points</div>
+          <img data-src="assets/dreamlab_02_ajusta_a_ti.png" alt="Dreamlab · La almohada que se ajusta a ti" />
+        </div>
+        <div class="breakdown">
+          <h3>La almohada que se ajusta a ti, no tú a ella.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Features con callouts</b> · tres líneas que apuntan al producto en uso (relleno DreamFoam, sensación fresca, certificaciones OEKO-TEX / CertiPUR-US). Valida sin discutir.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"La almohada que se ajusta a ti, no tú a ella."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Product in use + callouts · CTA "¡La quiero en mi cama!" · <b>MOFU/BOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Big stat · Social proof</div>
+          <img data-src="assets/dreamlab_03_100k_camas.png" alt="Dreamlab · +100,000 camas" />
+        </div>
+        <div class="breakdown">
+          <h3>+100,000 camas que mejoraron sin cambiar de colchón.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Big stat + FOMO</b> · la cifra carga todo el peso visual y el CTA "Falta el tuyo" cierra con pertenencia. Rating 4.5★ como apoyo lateral.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"+100,000 camas que mejoraron sin cambiar de colchón."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Dark · CTA "Falta el tuyo" · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Antes · Después</div>
+          <img data-src="assets/dreamlab_04_misma_cama.png" alt="Dreamlab · La misma cama" />
+        </div>
+        <div class="breakdown">
+          <h3>La misma cama. Pero con ganas de quedarte en ella.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Antes/después emocional</b> · no muestra el producto como protagonista, muestra el cambio en la escena (misma cama, otro ánimo). CTA "Me lo merezco" juega la emoción.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"La misma cama. Pero con ganas de quedarte en ella."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Split antes/después · CTA "Me lo merezco" · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Stat headline</div>
+          <img data-src="assets/dreamlab_05_5cm_relleno.png" alt="Dreamlab · 5 cm de relleno extra" />
+        </div>
+        <div class="breakdown">
+          <h3>5 cm de relleno extra entre tú y una mala noche.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Spec convertida en promesa</b> · un número tangible (5 cm) traducido a un beneficio emocional. Tres iconos de respaldo (60% más relleno, 5cm extras, ajuste elástico).</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"5 cm de relleno extra entre tú y una mala noche."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Lifestyle + icon row · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Soft upgrade</div>
+          <img data-src="assets/dreamlab_06_upgrade.png" alt="Dreamlab · Tu cama no está mal" />
+        </div>
+        <div class="breakdown">
+          <h3>Tu cama no está mal. Pero podría estar mucho mejor.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Upgrade suave</b> · no pelea con el status quo del usuario; lo valida y ofrece un paso lateral. CTA "Pásale al upgrade" en lenguaje coloquial.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Tu cama no está mal. Pero podría estar mucho mejor."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Dark · CTA "Pásale al upgrade" · <b>MOFU/BOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb v">
+          <div class="thumb-label gif">● GIF · UGC Ximena</div>
+          <img data-src="assets/dreamlab_ximena.gif" alt="Dreamlab · UGC Ximena" />
+        </div>
+        <div class="breakdown">
+          <h3>UGC · Ximena.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>UGC en primera persona</b> · creator contando su experiencia con Dreamlab. Tono conversacional, sin branding pesado, pensado para Reels/TikTok orgánico y paid.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">Apertura a cámara en los primeros 2s (patrón UGC de creator review).</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">UGC 9:16 · GIF loop 8s · Reels/Stories · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb v">
+          <div class="thumb-label gif">● GIF · UGC Allison</div>
+          <img data-src="assets/dreamlab_allison.gif" alt="Dreamlab · UGC Allison" />
+        </div>
+        <div class="breakdown">
+          <h3>UGC · Allison.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>UGC con contraste de creator</b> · segunda creator distinta a Ximena para A/B test de persona sobre el mismo producto. Clave para medir qué voz convierte.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">Apertura a cámara con cambio de tono respecto a Ximena.</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">UGC 9:16 · GIF loop 8s · Reels/Stories · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     04 · SHAKEWATCH
+     ==================================================================== -->
+<section class="project" id="shakewatch">
+  <div class="wrap">
+    <div class="proj-head"><div class="num">04</div><div class="title">ShakeWatch</div><div class="giro">App de alertas de temblores</div></div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label dark">Hoy vs. con ShakeWatch</div>
+          <img data-src="assets/shakewatch_01_hoy_vs_con.png" alt="ShakeWatch · Tu protección terremotos hoy" />
+        </div>
+        <div class="breakdown">
+          <h3>Tu protección terremotos hoy vs. con ShakeWatch.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Us vs Them contra el incumbente</b> · 4 dolores de la alerta pública (altavoz a 3 cuadras, suena aunque no lo sientas, sin cobertura en Baja) contra 4 beneficios, cerrando con precio: $499 vs. $299 al año.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Tu protección terremotos hoy"</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Split oscuro/mapa · CTA "Descárgala hoy" · <b>MOFU/BOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Anclaje de precio</div>
+          <img data-src="assets/shakewatch_02_menos_1_peso.png" alt="ShakeWatch · Menos de $1 peso al día" />
+        </div>
+        <div class="breakdown">
+          <h3>Menos de $1 peso al día.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Price reframe diario</b> · convierte la suscripción anual en una cifra trivial y la amarra al escenario de mayor miedo: el temblor de madrugada con el celular en silencio.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Menos de $1 peso al día. Eso cuesta que tu celular te avise antes del temblor."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Headline + escena con UI de la app · CTA "Protege a tu familia" · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label dark">Emoción familiar</div>
+          <img data-src="assets/shakewatch_03_una_app_familia.png" alt="ShakeWatch · Una app, protección para toda tu familia" />
+        </div>
+        <div class="breakdown">
+          <h3>Una app. Protección para toda tu familia.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Identidad familiar</b> · retrato multigeneracional frente a casa mexicana; el producto pasa a segundo plano y la familia es el motivo de compra. Precio diario como cierre.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Una app — protección de temblores para toda tu familia."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Foto lifestyle a sangre + badges de tiendas · <b>TOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Testimonial</div>
+          <img data-src="assets/shakewatch_04_testimonial.png" alt="ShakeWatch · Testimonial" />
+        </div>
+        <div class="breakdown">
+          <h3>"Vivo sola en Ciudad de México pero vivo tranquila."</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Social proof por persona</b> · habla al segmento que vive solo y siente más la vulnerabilidad; la reseña lista los beneficios en voz de usuaria.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"Ningún temblor me toma desprevenida."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Review card + foto + barra de logos · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Demo de producto</div>
+          <img data-src="assets/shakewatch_05_alertas_features.png" alt="ShakeWatch · Alertas de temblores" />
+        </div>
+        <div class="breakdown">
+          <h3>Alertas de temblores.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Product demo + feature list</b> · la pantalla real de la app (cuenta regresiva, mapa, botones "Estoy a salvo / en peligro") con 6 beneficios al lado. Urgencia geográfica: "Sé de los primeros en Baja".</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"A menos de 10 seg. a impactar a Hogar."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · Mockup de celular + checklist · <b>MOFU/BOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Native · Notas iOS</div>
+          <img data-src="assets/shakewatch_06_notes_no_esperes.png" alt="ShakeWatch · No esperes a que tiemble" />
+        </div>
+        <div class="breakdown">
+          <h3>No esperes a que tiemble para que te enteres.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Native ad (Note ad)</b> · imita la app de Notas de iOS para no parecer anuncio y deja la escena familiar a la mesa como recordatorio de lo que está en juego.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"No esperes a que tiemble para que te enteres."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · UI nativa de Notas + foto · <b>TOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb sq">
+          <div class="thumb-label">Feature callouts</div>
+          <img data-src="assets/shakewatch_07_familia_en_app.png" alt="ShakeWatch · La protección de tu familia en una app" />
+        </div>
+        <div class="breakdown">
+          <h3>La protección de tu familia en una App.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Explainer visual</b> · tarjetas de UI flotantes (mapa, cuenta regresiva, localizador familiar) con callouts que explican cada función sin necesidad de video.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"La protección de tu familia en una App."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">Estático 1:1 · UI cards + callouts · CTA "Descárgala hoy" · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb v">
+          <div class="thumb-label gif">● GIF · UGC</div>
+          <img data-src="assets/shakewatch_ugc_v9.gif" alt="ShakeWatch · UGC alerta sísmica" />
+        </div>
+        <div class="breakdown">
+          <h3>UGC · "La alerta sísmica te…"</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Pattern interrupt</b> · abre con la notificación de alerta y un triángulo rojo de advertencia sobre la creadora: el feed se detiene por reflejo.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">Notificación "Alerta sísmica" en pantalla en el segundo 0.</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">UGC 9:16 · Subtítulos dinámicos · GIF loop 8s · <b>TOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb v">
+          <div class="thumb-label gif">● GIF · UGC</div>
+          <img data-src="assets/shakewatch_ugc_v2.gif" alt="ShakeWatch · UGC no puedes controlar cuando tiembla" />
+        </div>
+        <div class="breakdown">
+          <h3>UGC · "No puedes controlar cuándo tiembla."</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Simulación del momento</b> · recrea la alerta dentro de una casa con luz roja; vende la sensación de estar avisado antes que la explicación del producto.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">"No puedes controlar cuándo tiembla."</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">UGC 9:16 · POV en interior · GIF loop 8s · <b>TOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb v">
+          <div class="thumb-label gif">● GIF · UGC</div>
+          <img data-src="assets/shakewatch_ugc_v5.gif" alt="ShakeWatch · UGC exterior" />
+        </div>
+        <div class="breakdown">
+          <h3>UGC · Creadora en exterior.</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Explicación a cámara</b> · creadora en la calle hablando directo, formato de consejo práctico más que de anuncio.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">Apertura a cámara con subtítulo en banda azul de marca.</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">UGC 9:16 · Exterior · GIF loop 8s · <b>TOFU/MOFU</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb v">
+          <div class="thumb-label gif">● GIF · UGC</div>
+          <img data-src="assets/shakewatch_ugc_v4.gif" alt="ShakeWatch · UGC confianza" />
+        </div>
+        <div class="breakdown">
+          <h3>UGC · "Confianza."</h3>
+          <div class="bd-row"><div class="k">Ángulo</div><div class="v"><b>Talking head testimonial</b> · close-up íntimo con micrófono de solapa; construye confianza con una sola palabra clave en pantalla.</div></div>
+          <div class="bd-row"><div class="k">Hook</div><div class="v">Close-up a cámara con palabra clave sobreimpresa.</div></div>
+          <div class="bd-row"><div class="k">Formato</div><div class="v">UGC 9:16 · Talking head · GIF loop 8s · <b>MOFU</b></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================
+     FOOTER
+     ==================================================================== -->
+<footer>
+  <div class="wrap"><div class="small">MICHEL MUÑOZ | CREATIVE STRATEGIST</div></div>
+</footer>
+
+
+<script>
+(function(){
+  // Fonts: load own TTFs via FontFace (CSP-safe, no font-src URL needed)
+  var fonts=[["Light",300,"normal"],["Regular",400,"normal"],["Medium",500,"normal"],["SemiBold",600,"normal"],["Bold",700,"normal"],["ExtraBold",800,"normal"],["Black",900,"normal"],["Italic",400,"italic"]];
+  if(window.FontFace){fonts.forEach(function(f){
+    fetch("fonts/Montserrat-"+f[0]+".ttf").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
+    .then(function(buf){var ff=new FontFace("Montserrat",buf,{weight:String(f[1]),style:f[2]});return ff.load();})
+    .then(function(ff){document.fonts.add(ff);}).catch(function(){});
+  });}
+  // Images & GIFs: fetch own files and show them as blob: URLs
+  function load(img){
+    if(img.dataset.done)return; img.dataset.done="1";
+    var src=img.getAttribute("data-src");
+    fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob();})
+      .then(function(b){img.src=URL.createObjectURL(b);})
+      .catch(function(){img.src=src;});
+  }
+  var imgs=[].slice.call(document.querySelectorAll("img[data-src]"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);load(e.target);}});},{rootMargin:"800px 0px"});
+    imgs.forEach(function(i){io.observe(i);});
+  } else imgs.forEach(load);
+})();
+</script>
+</body>
+</html>
